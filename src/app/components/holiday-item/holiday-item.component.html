@@ -1,0 +1,20 @@
+<div class="holiday-item">
+  <div class="holiday-item__title">
+    <img
+      [src]="
+        'https://flagcdn.com/64x48/' +
+        holiday.countryCode.toLowerCase() +
+        '.png'
+      "
+      [alt]="holiday.name + ' flag'"
+      class="holiday-item__flag"
+    />
+    <p>{{ holiday.countryName }}</p>
+  </div>
+  <p class="holiday-item__holiday-name">
+    {{ holiday.name }}
+  </p>
+  <p class="holiday-item__holiday-date">
+    {{ holiday.date }}
+  </p>
+</div>

@@ -1,0 +1,29 @@
+<div>
+  <h1>Country holidays</h1>
+  <div class="holidays">
+    @for (holiday of randomHolidays; track $index) {
+      <app-holiday-item [holiday]="holiday"></app-holiday-item>
+    }
+  </div>
+
+  <div class="countries">
+    <input
+      type="text"
+      placeholder="Search country..."
+      [(ngModel)]="filterValue"
+      class="countries__filter"
+    />
+    <div class="countries__list">
+      @for (item of countries | filter: filterValue; track $index) {
+        <a [routerLink]="['/country-page', 'AU']">
+          <img
+            [src]="'https://flagcdn.com/64x48/' + item.countryCode.toLowerCase() + '.png'"
+            [alt]="item.name + ' flag'"
+            class="holiday-item__flag"
+          />
+          {{ item.name }}
+        </a>
+      }
+    </div>
+  </div>
+</div>

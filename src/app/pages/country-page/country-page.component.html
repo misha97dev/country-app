@@ -1,0 +1,29 @@
+<div class="country-page">
+  <a [routerLink]="['/home']" class="country-page__return">Return home</a>
+  <img
+    [src]="'https://flagcdn.com/64x48/' + code!.toLowerCase() + '.png'"
+    [alt]="code + ' flag'"
+    class="country-page__flag"
+  />
+  <div class="country-page__years">
+    @for (year of years; track $index) {<button
+      (click)="selectYear(year)"
+      [class.active]="year === selectedYear"
+    >
+      {{ year }}</button
+    >}
+  </div>
+  <div class="country-page__holidays-list">
+    @for (item of holidays; track $index) {
+    <div class="holiday">
+      <div class="holiday__name">{{ item.name }}</div>
+      <div class="holiday__date">{{ item.date }}</div>
+      <div class="holiday__types">
+        @for (type of item.types; track $index) {
+        <span>{{ type }}</span>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>

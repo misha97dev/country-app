@@ -1,0 +1,25 @@
+.holiday-item {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: #fff;
+  height: 100%;
+  border: 2px solid rgb(190, 235, 255);
+  &__title {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  &__flag {
+    max-width: 32px;
+  }
+  &__holiday-name {
+    margin-bottom: 4px;
+  }
+  &__holiday-date {
+    color: red;
+  }
+}
